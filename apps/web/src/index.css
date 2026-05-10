@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Navy Blue: #1E3A8A */
+    --primary: 224 64% 33%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Gold: #F59E0B */
+    --accent: 38 92% 50%;
+    --accent-foreground: 224 64% 33%;
+
+    /* Light Theme Defaults */
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 214 32% 91%;
+    --muted-foreground: 215 16% 47%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 38 92% 50%; /* Gold ring for focus states */
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    /* Dark Theme Defaults - using deep navy tones instead of pure black/gray */
+    --background: 224 71% 10%;
+    --foreground: 210 40% 98%;
+    
+    --card: 224 64% 15%;
+    --card-foreground: 210 40% 98%;
+    --popover: 224 64% 15%;
+    --popover-foreground: 210 40% 98%;
+    
+    --primary: 224 64% 40%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 224 64% 20%;
+    --secondary-foreground: 210 40% 98%;
+    
+    --muted: 224 64% 20%;
+    --muted-foreground: 215 20% 65%;
+    
+    --accent: 38 92% 50%;
+    --accent-foreground: 224 71% 10%;
+    
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 210 40% 98%;
+    
+    --border: 224 64% 25%;
+    --input: 224 64% 25%;
+    --ring: 38 92% 50%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+    text-wrap: balance;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/70 backdrop-blur-lg border border-white/30 shadow-[0_8px_30px_rgb(0,0,0,0.08)];
+  }
+  
+  .dark .glass-panel {
+    @apply bg-slate-900/60 border-slate-700/50 shadow-[0_8px_30px_rgb(0,0,0,0.2)];
+  }
+
+  .glass-navy {
+    @apply bg-[#1E3A8A]/80 backdrop-blur-md border border-white/10 shadow-[0_12px_40px_rgb(30,58,138,0.3)];
+  }
+
+  .glass-card {
+    @apply bg-white/40 backdrop-blur-md border border-white/40 shadow-lg hover:shadow-xl hover:bg-white/60 transition-all duration-300;
+  }
+
+  .dark .glass-card {
+    @apply bg-slate-800/40 border-slate-700/50 hover:bg-slate-800/60;
+  }
+
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#F59E0B] to-[#FCD34D];
+  }
+
+  .section-padding {
+    @apply py-20 md:py-28 lg:py-32;
+  }
+}
